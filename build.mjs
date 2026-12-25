@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, CATEGORIES } from './src/site.mjs';
 import * as R from './src/render.mjs';
 import { guides as rawGuides } from './src/content/index.mjs';
+import { news } from './src/news.mjs';
 import { pages } from './src/pages.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -51,8 +52,10 @@ const ogDir = path.join(SRC_ASSETS, 'img/og');
 mkdirp(ogDir);
 const manifestPath = path.join(ROOT, '.og-manifest.json');
 const manifest = [
-  { file: 'home.png', kicker: 'REVIEWS & GUIDES · DEC 2026', title: 'The right sleeve, binder and holder for your best pulls.', sub: 'Independent trading card supply guides · specs compared, prices checked' },
+  { file: 'home.png', kicker: 'REVIEWS & GUIDES · DEC 2026', title: 'The right sleeve, binder and holder for your best pulls.', sub: 'Independent trading card supply guides for TCG and sports cards · specs compared, prices checked' },
   { file: 'guides.png', kicker: 'ALL BUYING GUIDES', title: 'Every guide, sorted by category.', sub: `${guides.length} in-depth guides · TCG and sports card supplies — sleeves, binders, holders, storage, grading, play` },
+  { file: 'news.png', kicker: 'NEWS DESK', title: 'Card news, dated and sourced.', sub: `${news.length} recent stories · grading data, industry announcements and market numbers` },
+  ...news.map((n) => ({ file: `news-${n.slug}.png`, kicker: `NEWS · ${(n.category || 'News').toUpperCase()}`, title: n.ogTitle || n.titleShort, sub: n.ogSub || n.dek })),
   ...guides.map((g) => ({ file: `${g.slug}.png`, kicker: (CATEGORIES.find((c) => c.key === g.category) || {}).label?.toUpperCase() || 'GUIDE', title: g.titleShort, sub: g.ogSub || g.dek })),
 ];
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
@@ -85,23 +88,30 @@ for (const g of guides) {
   const og = path.join(SRC_ASSETS, 'img/og', `${g.slug}.png`);
   if (!fs.existsSync(og)) missingOg.push(`Missing OG image for ${g.slug}: ${og}`);
 }
+for (const n of news) {
+  const og = path.join(SRC_ASSETS, 'img/og', `news-${n.slug}.png`);
+  if (!fs.existsSync(og)) missingOg.push(`Missing OG image for news/${n.slug}: ${og}`);
+}
+if (!fs.existsSync(path.join(SRC_ASSETS, 'img/og/news.png'))) missingOg.push('Missing OG image for news hub: news.png');
 mkdirp(path.join(DIST, 'assets/css'));
 mkdirp(path.join(DIST, 'assets/js'));
 fs.copyFileSync(path.join(ROOT, 'src/styles.css'), path.join(DIST, 'assets/css/site.css'));
 fs.copyFileSync(path.join(ROOT, 'src/site.js'), path.join(DIST, 'assets/js/site.js'));
 
 // ---- pages -----------------------------------------------------------------
-write('index.html', R.homePage(guides));
+write('index.html', R.homePage(guides, news));
 write('guides/index.html', R.guidesHub(guides));
 for (const g of guides) write(`guides/${g.slug}/index.html`, R.articlePage(g, guides));
+write('news/index.html', R.newsHub(news, guides));
+for (const n of news) write(`news/${n.slug}/index.html`, R.newsArticle(n, news, guides));
 
 for (const pg of pages) {
   write(`${pg.slug}/index.html`, R.prosePage(pg));
 }
 write('404.html', R.notFoundPage());
-write('sitemap.xml', R.sitemapXml(guides));
+write('sitemap.xml', R.sitemapXml(guides, news));
 write('robots.txt', R.robotsTxt());
-write('feed.xml', R.feedXml(guides));
+write('feed.xml', R.feedXml(guides, news));
 
 // ---- validation ------------------------------------------------------------
 const problems = [...missingOg];

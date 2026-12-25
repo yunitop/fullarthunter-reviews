@@ -128,6 +128,7 @@ function header(active) {
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="/guides/"${cur('guides')}>Guides</a>
+      <a href="/news/"${cur('news')}>News</a>
       <a href="/guides/#sports">Sports cards</a>
       <a href="/how-we-research/"${cur('research')}>How we research</a>
       <a href="/about/"${cur('about')}>About</a>
@@ -141,6 +142,7 @@ function header(active) {
         <summary>Menu</summary>
         <div class="nav-mobile-panel">
           <a href="/guides/">All guides</a>
+          <a href="/news/">News</a>
           <a href="/guides/#sports">Sports cards</a>
           <a href="/how-we-research/">How we research</a>
           <a href="/about/">About</a>
@@ -180,6 +182,7 @@ function footer() {
       <h4>Site</h4>
       <ul>
         <li><a href="/guides/">Buying guides</a></li>
+        <li><a href="/news/">News desk</a></li>
         <li><a href="/how-we-research/">How we research</a></li>
         <li><a href="/about/">About Full Art Hunter</a></li>
         <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
@@ -303,8 +306,155 @@ const trustBox = () => `
 const breadcrumb = (items) =>
   `<nav class="breadcrumb" aria-label="Breadcrumb">${items.map((it, i) => (i === items.length - 1 ? `<span aria-current="page">${esc(it.name)}</span>` : `<a href="${it.path}">${esc(it.name)}</a>`)).join('<span class="sep">/</span>')}</nav>`;
 
+/* ------------------------------------------------------------------ news */
+export const newsMinutes = (n) => Math.max(1, Math.round(wordCount(n.body) / 200));
+
+function newsCard(n) {
+  return `
+<a class="post-card" href="/news/${n.slug}/">
+  <div class="post-card-art">${illustrations[n.illustration] || ''}</div>
+  <div class="post-card-body">
+    <span class="tag tag-purple">News · ${esc(n.category)}</span>
+    <h3>${esc(n.titleShort)}</h3>
+    <p>${esc(n.dek)}</p>
+    <span class="post-meta">Published ${fmtDate(n.date)} · ${newsMinutes(n)} min read</span>
+  </div>
+</a>`;
+}
+
+export function newsHub(news, guides) {
+  const sorted = news.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const jsonLd = [
+    ORG,
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE.url}/news/#webpage`,
+      url: `${SITE.url}/news/`,
+      name: 'Card News — Trading Card Industry News',
+      description: 'Short, sourced summaries of trading card industry news for TCG and sports cards.',
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      breadcrumb: { '@id': `${SITE.url}/news/#breadcrumb` },
+    },
+    { ...crumbLd([{ name: 'Home', path: '/' }, { name: 'News', path: '/news/' }]), '@id': `${SITE.url}/news/#breadcrumb` },
+    {
+      '@type': 'ItemList',
+      name: 'Card news',
+      numberOfItems: sorted.length,
+      itemListElement: sorted.map((n, i) => ({ '@type': 'ListItem', position: i + 1, name: n.titleShort, url: `${SITE.url}/news/${n.slug}/` })),
+    },
+  ];
+  const body = `
+<section class="page-head">
+  <div class="wrap page-head-inner">
+    ${breadcrumb([{ name: 'Home', path: '/' }, { name: 'News' }])}
+    <p class="kicker">News desk · ${sorted.length} recent stories</p>
+    <h1 class="display">Card news, <em>dated and sourced</em>.</h1>
+    <p class="lede">Short, factual summaries of trading card industry news — grading data, manufacturer announcements, market numbers and events — for TCG and sports cards. Every post lists its sources and the date it was checked.</p>
+  </div>
+</section>
+<div class="wrap">
+  <div class="post-card-list" style="margin-top:36px">
+    ${sorted.map(newsCard).join('')}
+  </div>
+  <div class="hub-cta">
+    <p><strong>How the news desk works.</strong> We summarize only what a named source has published, link to it, and date it. We do not copy article text or guess at what has not been confirmed. For buying advice, see our <a href="/guides/">buying guides</a>.</p>
+    <a class="btn btn-sm" href="/guides/">Browse all guides ${arrow()}</a>
+  </div>
+</div>`;
+  return layout({
+    title: 'Card News — Trading Card Industry News | Full Art Hunter',
+    description: 'Short, sourced trading card industry news: PSA grading data, Topps and Panini announcements, card market sales data and events for TCG and sports cards. Every story dated with its sources.',
+    canonicalPath: '/news/',
+    active: 'news',
+    body,
+    jsonLd,
+    ogImage: '/assets/img/og/news.png',
+  });
+}
+
+export function newsArticle(item, allNews, guides) {
+  const canonicalPath = `/news/${item.slug}/`;
+  const canonical = SITE.url + canonicalPath;
+  const mins = newsMinutes(item);
+  const relatedG = (item.relatedGuides || []).map((slug) => guides.find((g) => g.slug === slug)).filter(Boolean);
+  const moreNews = allNews.filter((n) => n.slug !== item.slug).sort((a, b) => b.date.localeCompare(a.date));
+  const jsonLd = [
+    ORG,
+    {
+      '@type': 'NewsArticle',
+      '@id': `${canonical}#article`,
+      headline: item.h1,
+      name: item.titleShort,
+      description: item.metaDescription,
+      image: [`${SITE.url}/assets/img/og/news-${item.slug}.png`],
+      datePublished: item.date,
+      dateModified: item.date,
+      inLanguage: 'en-US',
+      author: { '@type': 'Organization', name: 'Full Art Hunter Editors', url: `${SITE.url}/about/` },
+      publisher: { '@id': `${SITE.url}/#organization` },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      isAccessibleForFree: true,
+      articleSection: 'News',
+      about: [{ '@type': 'Thing', name: 'Trading card industry news' }],
+      citation: (item.sources || []).map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })),
+    },
+    crumbLd([{ name: 'Home', path: '/' }, { name: 'News', path: '/news/' }, { name: item.titleShort, path: canonicalPath }]),
+  ];
+  const body = `
+<article>
+<header class="article-head">
+  <div class="wrap article-head-inner">
+    ${breadcrumb([{ name: 'Home', path: '/' }, { name: 'News', path: '/news/' }, { name: item.titleShort }])}
+    <p class="kicker">News · ${esc(item.category)} <span>· Published ${fmtDate(item.date)}</span></p>
+    <h1 class="display">${item.h1}</h1>
+    <p class="article-dek">${esc(item.dek)}</p>
+    <div class="article-meta">
+      <span><strong>By Full Art Hunter Editors</strong></span>
+      <span class="dot"></span><span>Published ${fmtDate(item.date)}</span>
+      <span class="dot"></span><span>${mins} min read</span>
+      <span class="dot"></span><span>Sources checked Dec 25, 2026</span>
+    </div>
+    <div class="article-hero-art">${illustrations[item.illustration] || ''}</div>
+    <div class="disclosure">${infoIcon()}<span><strong>News desk:</strong> this post has no affiliate links. Our buying guides may include affiliate links — <a href="/affiliate-disclosure/">read the disclosure</a>.</span></div>
+  </div>
+</header>
+<div class="article-wrap">
+  <div class="article-body">
+    ${item.body}
+
+    <h2 id="sources">Sources</h2>
+    <p class="small">Every fact in this post comes from the sources below. Source dates are the publication dates shown on the page when checked on December 25, 2026.</p>
+    <ol class="sources">
+      ${(item.sources || []).map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank">${esc(s.label)}</a> <span class="checked">· ${esc(s.date)}</span></li>`).join('')}
+    </ol>
+
+    ${relatedG.length ? `<h2 id="related-guides">Related buying guides</h2>
+    <div class="related">
+      ${relatedG.map((r) => `<a href="/guides/${r.slug}/"><span class="r-cat">${esc((CATEGORIES.find((c) => c.key === r.category) || {}).label || 'Guide')}</span><span class="r-title">${esc(r.titleShort)}</span><span class="r-arrow">Read guide →</span></a>`).join('')}
+    </div>` : ''}
+
+    ${moreNews.length ? `<h2 id="more-news">More news</h2>
+    <div class="related">
+      ${moreNews.map((n) => `<a href="/news/${n.slug}/"><span class="r-cat">News · ${esc(n.category)}</span><span class="r-title">${esc(n.titleShort)}</span><span class="r-arrow">Read story →</span></a>`).join('')}
+    </div>` : ''}
+    <p class="small" style="margin-top:28px">How our links work: <a href="/affiliate-disclosure/">affiliate disclosure</a> · <a href="/how-we-research/">how we research</a>.</p>
+  </div>
+</div>
+</article>`;
+  return layout({
+    title: item.titleTag,
+    description: item.metaDescription,
+    canonicalPath,
+    active: 'news',
+    body,
+    jsonLd,
+    ogImage: `/assets/img/og/news-${item.slug}.png`,
+    ogType: 'article',
+  });
+}
+
 /* ------------------------------------------------------------------ home */
-export function homePage(guides) {
+export function homePage(guides, news = []) {
   const featured = guides.filter((g) => g.featured).slice(0, 4);
   const posts = guides.slice().sort((a, b) => (a.order || 99) - (b.order || 99));
   const sportsPosts = posts.filter((g) => g.category === 'sports');
@@ -383,6 +533,20 @@ ${sportsPosts.length ? `<section class="section wrap" id="sports" aria-labelledb
   </div>
   <div class="post-card-list">
     ${sportsPosts.map((g) => postCard(g, { list: true })).join('')}
+  </div>
+</section>` : ''}
+
+${news.length ? `<section class="section wrap" id="news" aria-labelledby="news-title">
+  <div class="section-head">
+    <div>
+      <p class="kicker">News desk</p>
+      <h2 id="news-title">Card news, dated and sourced</h2>
+      <p>Short, factual summaries of grading data, manufacturer announcements and market numbers — each with its sources and dates.</p>
+    </div>
+    <a class="section-link" href="/news/">All news →</a>
+  </div>
+  <div class="post-card-list">
+    ${news.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map(newsCard).join('')}
   </div>
 </section>` : ''}
 
@@ -789,14 +953,15 @@ export function notFoundPage() {
 }
 
 /* -------------------------------------------------------- sitemap / feed */
-export function sitemapXml(guides) {
+export function sitemapXml(guides, news = []) {
   const staticPages = [
-    ['/', SITE.updated], ['/guides/', SITE.updated], ['/how-we-research/', SITE.updated],
+    ['/', SITE.updated], ['/guides/', SITE.updated], ['/news/', SITE.updated], ['/how-we-research/', SITE.updated],
     ['/about/', SITE.updated], ['/affiliate-disclosure/', SITE.updated], ['/privacy/', SITE.updated],
   ];
   const urls = [
     ...staticPages.map(([p, d]) => `  <url><loc>${SITE.url}${p}</loc><lastmod>${d}</lastmod></url>`),
     ...guides.map((g) => `  <url><loc>${SITE.url}/guides/${g.slug}/</loc><lastmod>${g.updated}</lastmod></url>`),
+    ...news.map((n) => `  <url><loc>${SITE.url}/news/${n.slug}/</loc><lastmod>${n.date}</lastmod></url>`),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
@@ -805,21 +970,30 @@ export function robotsTxt() {
   return `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`;
 }
 
-export function feedXml(guides) {
-  const items = guides.map((g) => `    <item>
+export function feedXml(guides, news = []) {
+  const guideItems = guides.map((g) => `    <item>
       <title>${esc(g.titleShort)}</title>
       <link>${SITE.url}/guides/${g.slug}/</link>
       <guid isPermaLink="true">${SITE.url}/guides/${g.slug}/</guid>
       <pubDate>${new Date(g.updated + 'T12:00:00Z').toUTCString()}</pubDate>
       <description>${esc(g.dek)}</description>
     </item>`).join('\n');
+  const newsItems = news.slice().sort((a, b) => b.date.localeCompare(a.date)).map((n) => `    <item>
+      <title>${esc(n.titleShort)}</title>
+      <link>${SITE.url}/news/${n.slug}/</link>
+      <guid isPermaLink="true">${SITE.url}/news/${n.slug}/</guid>
+      <pubDate>${new Date(n.date + 'T12:00:00Z').toUTCString()}</pubDate>
+      <category>News</category>
+      <description>${esc(n.dek)}</description>
+    </item>`).join('\n');
+  const items = [newsItems, guideItems].filter(Boolean).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Full Art Hunter Reviews &amp; Guides</title>
     <link>${SITE.url}/</link>
     <atom:link href="${SITE.url}/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Independent buying guides for trading card supplies.</description>
+    <description>Independent buying guides and card news for trading card supplies — TCG and sports cards.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date(SITE.updated + 'T12:00:00Z').toUTCString()}</lastBuildDate>
 ${items}

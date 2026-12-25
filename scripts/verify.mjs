@@ -58,21 +58,26 @@ function check(name, cond, detail = '') {
 const local = LIVE ? null : await startServer();
 const BASE = LIVE ? LIVE.replace(/\/$/, '') : local.base;
 
-// Discover guide URLs from sitemap / local content
+// Discover guide and news URLs from sitemap / local content
 let guidePaths = [];
+let newsPaths = [];
 if (!LIVE) {
   const { guides } = await import(path.join(ROOT, 'src/content/index.mjs'));
+  const { news } = await import(path.join(ROOT, 'src/news.mjs'));
   guidePaths = guides.map((g) => `/guides/${g.slug}/`);
+  newsPaths = news.map((n) => `/news/${n.slug}/`);
 } else {
   const sm = await (await fetch(BASE + '/sitemap.xml')).text();
-  guidePaths = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => p.startsWith('/guides/') && p !== '/guides/');
+  const paths = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  guidePaths = paths.filter((p) => p.startsWith('/guides/') && p !== '/guides/');
+  newsPaths = paths.filter((p) => p.startsWith('/news/') && p !== '/news/');
 }
 
-const staticPaths = ['/', '/guides/', '/how-we-research/', '/about/', '/affiliate-disclosure/', '/privacy/', '/404.html', '/sitemap.xml', '/robots.txt', '/feed.xml'];
+const staticPaths = ['/', '/guides/', '/news/', '/how-we-research/', '/about/', '/affiliate-disclosure/', '/privacy/', '/404.html', '/sitemap.xml', '/robots.txt', '/feed.xml'];
 const SITE_URL = 'https://fullarthunter-reviews.vercel.app';
 
 // ---------- HTTP status checks ----------
-for (const p of [...staticPaths, ...guidePaths]) {
+for (const p of [...staticPaths, ...guidePaths, ...newsPaths]) {
   try {
     const r = await fetch(BASE + p, { redirect: 'follow' });
     check(`HTTP 200 ${p}`, r.status === 200, `got ${r.status}`);
@@ -98,7 +103,7 @@ const consoleErrors = [];
 page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(`${page.url()} :: ${m.text()}`); });
 page.on('pageerror', (e) => consoleErrors.push(`${page.url()} :: pageerror ${e.message}`));
 
-const allPaths = [...staticPaths.filter((p) => p.endsWith('/') || p.endsWith('.html')), ...guidePaths];
+const allPaths = [...staticPaths.filter((p) => p.endsWith('/') || p.endsWith('.html')), ...guidePaths, ...newsPaths];
 
 // ---------- render checks ----------
 const internalLinks = new Set();
@@ -122,6 +127,7 @@ for (const p of allPaths) {
     imgsNoAlt: [...document.querySelectorAll('img:not([alt])')].length,
   }));
   const isArticle = p.startsWith('/guides/') && p !== '/guides/';
+  const isNews = p.startsWith('/news/') && p !== '/news/';
   check(`title present ${p}`, info.title && info.title.length <= 70, info.title);
   check(`h1 single ${p}`, info.h1 === 1, `h1=${info.h1}`);
   check(`canonical ${p}`, info.canonical === SITE_URL + p, `${info.canonical} !== ${SITE_URL + p}`);
@@ -149,6 +155,15 @@ for (const p of allPaths) {
     for (const k of ['Our picks at a glance', 'How we picked', 'What to look for', 'Frequently asked questions', 'Other good options', 'Sources', 'Why you can trust us', 'Specs compared']) {
       check(`section "${k}" ${p}`, info.text.includes(k));
     }
+  }
+  if (isNews) {
+    check(`news NewsArticle JSON-LD ${p}`, info.jsonLd.some((j) => j['@graph']?.some((x) => x['@type'] === 'NewsArticle')));
+    check(`news Breadcrumb JSON-LD ${p}`, info.jsonLd.some((j) => j['@graph']?.some((x) => x['@type'] === 'BreadcrumbList')));
+    check(`news date shown ${p}`, /Published Dec \d+, 2026/.test(info.text), 'published date missing');
+    check(`news sources section ${p}`, info.text.includes('Sources') && info.text.includes('Sources checked Dec 25, 2026'));
+    const srcLinks = info.links.filter((l) => l.inSources && /^https?:/.test(l.href));
+    check(`news source links >= 2 ${p}`, srcLinks.length >= 2, `${srcLinks.length} source links`);
+    check(`news no affiliate links ${p}`, info.links.filter((l) => /amazon\.com|ebay\.com\/sch|tcgplayer\.com\/search|topps\.com\/catalogsearch/.test(l.href)).length === 0, 'affiliate link found on news page');
   }
   for (const l of info.links) {
     if (l.href.startsWith(BASE)) { const u = new URL(l.href); internalLinks.add(u.pathname); }
@@ -192,7 +207,7 @@ const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, d
 const mp = await mctx.newPage();
 const mErrors = [];
 mp.on('console', (m) => { if (m.type() === 'error') mErrors.push(`${mp.url()} :: ${m.text()}`); });
-for (const p of ['/', '/guides/', ...guidePaths, '/how-we-research/']) {
+for (const p of ['/', '/guides/', '/news/', ...guidePaths, ...newsPaths, '/how-we-research/']) {
   mErrors.length = 0;
   await mp.goto(BASE + p, { waitUntil: 'load' });
   const m = await mp.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, wide: [...document.querySelectorAll('body *')].filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && getComputedStyle(el).position !== 'fixed').slice(0, 5).map((el) => el.tagName + '.' + el.className) }));
@@ -227,6 +242,7 @@ async function shot(name, urlPath, opts = {}) {
 const shotTargets = shotList ? shotList.split(',') : ['home-desktop', 'home-mobile', 'hub-desktop', 'article-desktop', 'article-mobile'];
 const firstGuide = guidePaths[0];
 const sportsGuide = guidePaths.find((p) => p.includes('best-toploaders-for-sports-cards')) || guidePaths[guidePaths.length - 1];
+const firstNews = newsPaths[0];
 for (const t of shotTargets) {
   if (t === 'home-desktop') await shot('home-desktop.png', '/', {});
   if (t === 'home-mobile') await shot('home-mobile.png', '/', { mobile: true });
@@ -239,6 +255,9 @@ for (const t of shotTargets) {
   if (t === 'sports-hub-desktop') await shot('sports-hub-desktop.png', '/guides/#sports', {});
   if (t === 'sports-article-desktop') await shot('sports-article-desktop.png', sportsGuide, {});
   if (t === 'sports-article-mobile') await shot('sports-article-mobile.png', sportsGuide, { mobile: true });
+  if (t === 'news-hub-desktop') await shot('news-hub-desktop.png', '/news/', {});
+  if (t === 'news-article-desktop') await shot('news-article-desktop.png', firstNews, {});
+  if (t === 'news-article-mobile') await shot('news-article-mobile.png', firstNews, { mobile: true });
 }
 
 await browser.close();
