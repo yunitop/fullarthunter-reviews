@@ -15,6 +15,7 @@ import bestSuppliesPsaSgcSports from './best-supplies-for-submitting-sports-card
 import bestBindersStorageSports from './best-binders-and-storage-for-sports-cards.mjs';
 import bestMagneticHoldersThick from './best-magnetic-card-holders-for-thick-cards.mjs';
 import bestSuppliesEbaySports from './best-supplies-for-selling-sports-cards-on-ebay.mjs';
+import spotFakeCards from './how-to-spot-fake-trading-cards-and-fake-slabs.mjs';
 
 export const guides = [
   bestCardSleevesPokemon,
@@ -34,4 +35,5 @@ export const guides = [
   bestBindersStorageSports,
   bestMagneticHoldersThick,
   bestSuppliesEbaySports,
+  spotFakeCards,
 ];

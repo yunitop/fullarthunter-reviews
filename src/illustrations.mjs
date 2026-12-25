@@ -259,6 +259,33 @@ ${defs(purity('ill-tc', '#3B2A8C', PURPLE, '#1B1340'))}
 ${spark(30, 40, 1.8)}${spark(24, 132, 1.4, PURPLE2)}${spark(190, 152, 1.4, GOLD2)}
 `);
 
+/* ------------------------------------------------------------ authenticity */
+export const illAuthenticity = svg('0 0 220 170', `
+${defs(purity('ill-au', '#3B2A8C', PURPLE, '#1B1340'))}
+<polygon points="150,28 120,58 84,140 160,140" fill="${PURPLE2}" opacity=".22"/>
+<polygon points="150,34 130,60 104,128 148,128" fill="${MINT}" opacity=".18"/>
+<g transform="rotate(-6 74 88)">
+  <rect x="28" y="24" width="92" height="128" rx="9" fill="url(#ill-au)" stroke="rgba(255,255,255,.55)" stroke-width="2.4"/>
+  <path d="M28 44 H120" stroke="${GOLD2}" stroke-width="5"/>
+  <circle cx="86" cy="74" r="15" fill="${GOLD2}"/>
+  <path d="M40 58 h34 M40 66 h24" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M34 140 L58 114 L76 126 L96 104 L114 120 L120 114 L120 148 L34 148 Z" fill="rgba(13,10,26,.55)"/>
+</g>
+<g transform="rotate(38 168 46)">
+  <rect x="156" y="16" width="24" height="58" rx="8" fill="${GOLD}"/>
+  <rect x="156" y="16" width="24" height="14" rx="7" fill="${GOLD2}"/>
+  <rect x="160" y="74" width="16" height="10" rx="3" fill="${INK}"/>
+  <rect x="163" y="34" width="10" height="16" rx="3" fill="${INK}" opacity=".45"/>
+</g>
+<circle cx="130" cy="104" r="27" fill="rgba(255,255,255,.16)" stroke="${GOLD2}" stroke-width="5"/>
+<circle cx="130" cy="104" r="19" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
+<g fill="${MINT}"><circle cx="122" cy="98" r="2.2"/><circle cx="130" cy="94" r="2.2"/><circle cx="138" cy="98" r="2.2"/></g>
+<g fill="${GOLD}"><circle cx="126" cy="106" r="2.2"/><circle cx="134" cy="106" r="2.2"/></g>
+<g fill="${PURPLE2}"><circle cx="122" cy="114" r="2.2"/><circle cx="130" cy="110" r="2.2"/><circle cx="138" cy="114" r="2.2"/></g>
+<path d="M150 124 L178 152" stroke="${GOLD}" stroke-width="9" stroke-linecap="round"/>
+${spark(30, 20, 1.8)}${spark(196, 20, 1.5)}${spark(24, 148, 1.4, MINT)}
+`);
+
 export const illustrations = {
   sleeves: illSleeves,
   penny: illPenny,
@@ -273,6 +300,7 @@ export const illustrations = {
   shipping: illShipping,
   sportscard: illSports,
   thickcard: illThickCard,
+  authenticity: illAuthenticity,
 };
 
 export const hero = heroArt;
