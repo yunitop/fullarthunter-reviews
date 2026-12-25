@@ -227,6 +227,38 @@ export const illShipping = svg('0 0 220 170', `
 ${spark(36, 36, 1.8)}${spark(190, 150, 1.5, MINT)}
 `);
 
+/* ------------------------------------------------------------- sports card */
+export const illSports = svg('0 0 220 170', `
+${defs(purity('ill-sp', '#2F4B8C', '#4E6FD1', '#141B3A'))}
+<rect x="52" y="10" width="116" height="150" rx="12" fill="rgba(154,134,255,.10)" stroke="rgba(255,255,255,.5)" stroke-width="4"/>
+<rect x="63" y="24" width="94" height="122" rx="6" fill="url(#ill-sp)" stroke="rgba(255,255,255,.25)"/>
+<path d="M63 24 H157" stroke="${GOLD2}" stroke-width="4"/>
+<circle cx="110" cy="70" r="19" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"/>
+<path d="M95 62 q8 8 0 16 M125 62 q-8 8 0 16" fill="none" stroke="${GOLD2}" stroke-width="2" stroke-linecap="round"/>
+<path d="M100 78 q10 4 20 0" fill="none" stroke="${GOLD2}" stroke-width="2" stroke-linecap="round"/>
+<path d="M63 112 L86 96 L102 106 L122 90 L145 106 L157 98 L157 146 L63 146 Z" fill="rgba(13,10,26,.5)"/>
+<path d="M72 44 l6 -10 l6 10 z" fill="${MINT}" opacity=".9"/>
+<g transform="rotate(11 176 104)"><rect x="156" y="58" width="42" height="92" rx="8" fill="rgba(255,184,0,.14)" stroke="${GOLD}" stroke-width="2"/><rect x="164" y="70" width="26" height="40" rx="4" fill="rgba(255,255,255,.22)"/></g>
+${spark(34, 42, 1.8)}${spark(190, 34, 1.5, MINT)}${spark(30, 144, 1.4, PURPLE2)}
+`);
+
+/* ------------------------------------------------------ thick magnetic card */
+export const illThickCard = svg('0 0 220 170', `
+${defs(purity('ill-tc', '#3B2A8C', PURPLE, '#1B1340'))}
+<g transform="rotate(-4 110 86)">
+  <rect x="54" y="12" width="112" height="148" rx="14" fill="rgba(255,255,255,.07)" stroke="${GOLD2}" stroke-width="4"/>
+  <rect x="60" y="18" width="100" height="136" rx="11" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+  <rect x="70" y="30" width="80" height="112" rx="6" fill="url(#ill-tc)" stroke="rgba(255,255,255,.22)"/>
+  <rect x="80" y="62" width="30" height="38" rx="4" fill="${GOLD}" opacity=".92"/>
+  <path d="M80 62 L110 100 M110 62 L80 100" stroke="rgba(13,10,26,.35)" stroke-width="1.6"/>
+  <path d="M118 48 l5 -8 l5 8 z" fill="${MINT}"/>
+  <path d="M118 96 h24 M118 106 h18 M118 116 h24" stroke="rgba(255,255,255,.55)" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="160" cy="28" r="5" fill="${GOLD2}"/><circle cx="160" cy="144" r="5" fill="${GOLD2}"/>
+</g>
+<g transform="rotate(14 182 90)"><rect x="166" y="42" width="30" height="96" rx="8" fill="rgba(109,255,194,.14)" stroke="${MINT}" stroke-width="2"/></g>
+${spark(30, 40, 1.8)}${spark(24, 132, 1.4, PURPLE2)}${spark(190, 152, 1.4, GOLD2)}
+`);
+
 export const illustrations = {
   sleeves: illSleeves,
   penny: illPenny,
@@ -239,6 +271,8 @@ export const illustrations = {
   onepiece: illOnePiece,
   display: illDisplay,
   shipping: illShipping,
+  sportscard: illSports,
+  thickcard: illThickCard,
 };
 
 export const hero = heroArt;

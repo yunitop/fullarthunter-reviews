@@ -9,6 +9,12 @@ import bestPlaymats from './best-playmats-and-accessories.mjs';
 import bestBinderOnePiece from './best-binder-one-piece-tcg.mjs';
 import bestDisplayFrames from './best-display-frames-trading-cards.mjs';
 import bestShipping from './best-toploaders-for-shipping-sold-cards.mjs';
+import bestTopLoadersSports from './best-toploaders-for-sports-cards.mjs';
+import bestPennySleevesSports from './best-penny-sleeves-for-sports-cards.mjs';
+import bestSuppliesPsaSgcSports from './best-supplies-for-submitting-sports-cards-to-psa-or-sgc.mjs';
+import bestBindersStorageSports from './best-binders-and-storage-for-sports-cards.mjs';
+import bestMagneticHoldersThick from './best-magnetic-card-holders-for-thick-cards.mjs';
+import bestSuppliesEbaySports from './best-supplies-for-selling-sports-cards-on-ebay.mjs';
 
 export const guides = [
   bestCardSleevesPokemon,
@@ -22,4 +28,10 @@ export const guides = [
   bestBinderOnePiece,
   bestDisplayFrames,
   bestShipping,
+  bestTopLoadersSports,
+  bestPennySleevesSports,
+  bestSuppliesPsaSgcSports,
+  bestBindersStorageSports,
+  bestMagneticHoldersThick,
+  bestSuppliesEbaySports,
 ];

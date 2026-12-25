@@ -29,7 +29,7 @@ mkdirp(DIST);
 
 // ---- affiliate config ------------------------------------------------------
 const cfgPath = path.join(ROOT, 'affiliate.config.json');
-let cfg = { amazon_tag: '', ebay_campid: '', tcgplayer_pid: '' };
+let cfg = { amazon_tag: '', ebay_campid: '', tcgplayer_pid: '', tcgplayer_link_template: '', topps_impact_id: '', topps_url_template: '' };
 if (fs.existsSync(cfgPath)) {
   cfg = { ...cfg, ...JSON.parse(fs.readFileSync(cfgPath, 'utf8')) };
 } else {
@@ -52,7 +52,7 @@ mkdirp(ogDir);
 const manifestPath = path.join(ROOT, '.og-manifest.json');
 const manifest = [
   { file: 'home.png', kicker: 'REVIEWS & GUIDES · DEC 2026', title: 'The right sleeve, binder and holder for your best pulls.', sub: 'Independent trading card supply guides · specs compared, prices checked' },
-  { file: 'guides.png', kicker: 'ALL BUYING GUIDES', title: 'Every guide, sorted by category.', sub: `${guides.length} in-depth guides · sleeves, binders, holders, storage, grading, play` },
+  { file: 'guides.png', kicker: 'ALL BUYING GUIDES', title: 'Every guide, sorted by category.', sub: `${guides.length} in-depth guides · TCG and sports card supplies — sleeves, binders, holders, storage, grading, play` },
   ...guides.map((g) => ({ file: `${g.slug}.png`, kicker: (CATEGORIES.find((c) => c.key === g.category) || {}).label?.toUpperCase() || 'GUIDE', title: g.titleShort, sub: g.ogSub || g.dek })),
 ];
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
@@ -135,7 +135,7 @@ for (const g of guides) {
   console.log(`  ${String(w).padStart(5)} w · ${R.readingTime(g)} min · ${g.slug}${flag}`);
 }
 console.log(`  total ${totalWords} words across ${guides.length} guides`);
-console.log(`  affiliate config: amazon_tag=${cfg.amazon_tag ? 'set' : 'empty'} ebay_campid=${cfg.ebay_campid ? 'set' : 'empty'} tcgplayer_pid=${cfg.tcgplayer_pid ? 'set' : 'empty'}`);
+console.log(`  affiliate config: amazon_tag=${cfg.amazon_tag ? 'set' : 'empty'} ebay_campid=${cfg.ebay_campid ? 'set' : 'empty'} tcgplayer_pid=${cfg.tcgplayer_pid ? 'set' : 'empty'} topps_impact_id=${cfg.topps_impact_id ? 'set' : 'empty'} topps_url_template=${cfg.topps_url_template ? 'set' : 'empty'}`);
 if (problems.length) {
   console.log('\nPROBLEMS:');
   for (const p of problems) console.log('  - ' + p);

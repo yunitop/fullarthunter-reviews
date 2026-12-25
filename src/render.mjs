@@ -61,18 +61,29 @@ export function partnerUrl(cfg, partner, q) {
     }
     return u;
   }
+  if (partner === 'topps') {
+    const plain = `https://www.topps.com/catalogsearch/result/?q=${query}`;
+    if (cfg.topps_impact_id && cfg.topps_url_template) {
+      return cfg.topps_url_template
+        .replaceAll('{id}', encodeURIComponent(cfg.topps_impact_id))
+        .replaceAll('{url}', encodeURIComponent(plain))
+        .replaceAll('{query}', query);
+    }
+    return plain;
+  }
   return '#';
 }
 
 const AFF = 'rel="sponsored nofollow noopener" target="_blank"';
 
-function buyRow(prod, cfg) {
+function buyRow(prod, cfg, guide) {
   const q = prod.query || prod.name;
+  const sports = guide && guide.category === 'sports';
   return `
   <div class="buy-row">
     <a class="btn btn-sm" href="${esc(partnerUrl(cfg, 'amazon', q))}" ${AFF} data-aff="amazon">Check price on Amazon ${arrow()}</a>
     <a class="btn-link" href="${esc(partnerUrl(cfg, 'ebay', q))}" ${AFF} data-aff="ebay">eBay listings</a>
-    <a class="btn-link" href="${esc(partnerUrl(cfg, 'tcgplayer', q))}" ${AFF} data-aff="tcgplayer">TCGplayer</a>
+    ${sports ? '' : `<a class="btn-link" href="${esc(partnerUrl(cfg, 'tcgplayer', q))}" ${AFF} data-aff="tcgplayer">TCGplayer</a>`}
     <span class="price-note">Price ${esc(SITE.priceCheckedLabel)} · prices may change</span>
   </div>`;
 }
@@ -91,7 +102,7 @@ const ORG = {
   url: `${SITE.url}/`,
   logo: { '@type': 'ImageObject', url: `${SITE.url}/assets/img/fa-symbol.png`, width: 106, height: 100 },
   sameAs: [SITE.links.youtube, SITE.links.tiktok],
-  description: 'Full Art Hunter publishes research-first buying guides for trading card supplies, alongside TCG tools and video content.',
+  description: 'Full Art Hunter publishes research-first buying guides for trading card supplies — TCG and sports cards — alongside card tools and video content.',
 };
 
 const crumbLd = (items) => ({
@@ -117,6 +128,7 @@ function header(active) {
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="/guides/"${cur('guides')}>Guides</a>
+      <a href="/guides/#sports">Sports cards</a>
       <a href="/how-we-research/"${cur('research')}>How we research</a>
       <a href="/about/"${cur('about')}>About</a>
     </nav>
@@ -129,6 +141,7 @@ function header(active) {
         <summary>Menu</summary>
         <div class="nav-mobile-panel">
           <a href="/guides/">All guides</a>
+          <a href="/guides/#sports">Sports cards</a>
           <a href="/how-we-research/">How we research</a>
           <a href="/about/">About</a>
           <a href="/affiliate-disclosure/">Affiliate disclosure</a>
@@ -148,13 +161,14 @@ function footer() {
         <img class="brand-symbol" src="/assets/img/fa-symbol.png" alt="" width="106" height="100">
         <span class="brand-text"><span class="brand-name">Full Art Hunter</span><span class="brand-sub">REVIEWS &amp; GUIDES</span></span>
       </a>
-      <p>Plain-English buying guides for trading card supplies — sleeves, binders, holders, storage and grading gear — researched from manufacturer specs, dated prices and collector reviews.</p>
+      <p>Plain-English buying guides for trading card supplies — sleeves, binders, holders, storage and grading gear — for every kind of card, from Pokémon and One Piece TCG to Topps Chrome, Bowman and Panini Prizm sports cards, researched from manufacturer specs, dated prices and collector reviews.</p>
       <p class="disc">We earn a commission if you buy through links on this page, at no extra cost to you. <a href="/affiliate-disclosure/">How our links work</a>.</p>
     </div>
     <div class="footer-col">
       <h4>Popular guides</h4>
       <ul>
         <li><a href="/guides/best-card-sleeves-pokemon/">Best card sleeves for Pokémon TCG</a></li>
+        <li><a href="/guides/best-toploaders-for-sports-cards/">Best top loaders for sports cards</a></li>
         <li><a href="/guides/best-binders-trading-cards/">Best binders for trading cards</a></li>
         <li><a href="/guides/best-toploaders-and-one-touch-holders/">Best top loaders &amp; One-Touch holders</a></li>
         <li><a href="/guides/best-supplies-for-psa-grading/">Best supplies for PSA grading</a></li>
@@ -290,6 +304,7 @@ const breadcrumb = (items) =>
 export function homePage(guides) {
   const featured = guides.filter((g) => g.featured).slice(0, 4);
   const posts = guides.slice().sort((a, b) => (a.order || 99) - (b.order || 99));
+  const sportsPosts = posts.filter((g) => g.category === 'sports');
   const [first, ...rest] = posts;
   const jsonLd = [
     ORG,
@@ -306,9 +321,9 @@ export function homePage(guides) {
       '@type': 'CollectionPage',
       '@id': `${SITE.url}/#webpage`,
       url: `${SITE.url}/`,
-      name: 'Full Art Hunter — TCG Card Supply Reviews & Buying Guides',
+      name: 'Full Art Hunter — Trading Card Supply Reviews & Buying Guides',
       isPartOf: { '@id': `${SITE.url}/#website` },
-      about: { '@type': 'Thing', name: 'Trading card game supplies' },
+      about: { '@type': 'Thing', name: 'Trading card supplies for TCG and sports cards' },
     },
     {
       '@type': 'ItemList',
@@ -324,8 +339,8 @@ export function homePage(guides) {
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="kicker">Full Art Hunter · Reviews &amp; Buying Guides <span>· Dec 2026</span></p>
-      <h1 class="display">The right sleeve, binder and holder for your <em>best pulls</em>.</h1>
-      <p class="lede">Independent buying guides for trading card supplies — built from manufacturer specs, dated prices and collector reviews. No hype, no paid picks.</p>
+      <h1 class="display">The right sleeve, binder and holder for your <em>best pulls</em> — every trading card, TCG and sports.</h1>
+      <p class="lede">Independent buying guides for trading card supplies — from Pokémon and One Piece deck sleeves to top loaders and One-Touch holders for Topps Chrome, Bowman and Panini Prizm cards. Built from manufacturer specs, dated prices and collector reviews. No hype, no paid picks.</p>
       <div class="hero-actions">
         <a class="btn" href="/guides/">Browse all guides ${arrow()}</a>
         <a class="btn btn-ghost" href="/how-we-research/">How we research</a>
@@ -353,6 +368,20 @@ export function homePage(guides) {
     ${featured.map(pickCard).join('')}
   </div>
 </section>
+
+${sportsPosts.length ? `<section class="section wrap" id="sports" aria-labelledby="sports-title">
+  <div class="section-head">
+    <div>
+      <p class="kicker">New category · Sports cards</p>
+      <h2 id="sports-title">Sports card supplies, from base rookies to patch autos</h2>
+      <p>Top loaders by thickness, penny sleeves for Topps Chrome and Bowman, magnetic holders for patch cards, binder storage, and supplies for PSA or SGC submissions and selling on eBay.</p>
+    </div>
+    <a class="section-link" href="/guides/#sports">All sports card guides →</a>
+  </div>
+  <div class="post-card-list">
+    ${sportsPosts.map((g) => postCard(g, { list: true })).join('')}
+  </div>
+</section>` : ''}
 
 <section class="band" aria-labelledby="trust-title">
   <div class="wrap trust-grid">
@@ -404,7 +433,7 @@ export function homePage(guides) {
     <aside class="brand-card" aria-label="How this site is funded">
       <h3>How this site is funded</h3>
       <ul>
-        <li><span>Affiliate commissions (Amazon, eBay, TCGplayer)</span><span>at no cost to you</span></li>
+        <li><span>Affiliate commissions (Amazon, eBay, TCGplayer, Topps)</span><span>at no cost to you</span></li>
         <li><span>Paid placements or sponsored picks</span><span>none, ever</span></li>
         <li><span>Third-party ad or tracking scripts</span><span>none</span></li>
         <li><span>Prices re-checked</span><span>Dec 2026</span></li>
@@ -415,8 +444,8 @@ export function homePage(guides) {
 </section>`;
 
   return layout({
-    title: 'Full Art Hunter — TCG Card Supply Reviews & Buying Guides',
-    description: 'Independent buying guides for trading card supplies: sleeves, binders, top loaders, storage, deck boxes, playmats and PSA grading supplies. Specs compared, prices checked Dec 2026.',
+    title: 'Full Art Hunter — Trading Card Supply Reviews & Buying Guides',
+    description: 'Independent buying guides for trading card supplies — sleeves, binders, top loaders, magnetic holders, storage, deck boxes, playmats and grading supplies — for TCG (Pokémon, One Piece) and sports cards (Topps Chrome, Bowman, Panini Prizm). Specs compared, prices checked Dec 2026.',
     canonicalPath: '/',
     active: null,
     body,
@@ -454,7 +483,7 @@ export function guidesHub(guides) {
     ${breadcrumb([{ name: 'Home', path: '/' }, { name: 'Guides' }])}
     <p class="kicker">Buying guides · ${guides.length} in-depth articles</p>
     <h1 class="display">Every guide, sorted by <em>category</em>.</h1>
-    <p class="lede">Sleeves, binders, holders, storage, grading supplies and table gear — each guide compares what the maker publishes, says what matters, and names a pick for each kind of collector.</p>
+    <p class="lede">Sleeves, binders, holders, storage, grading supplies and table gear — for every kind of trading card: Pokémon, One Piece and other TCGs, plus sports cards like Topps Chrome, Bowman and Panini Prizm. Each guide compares what the maker publishes, says what matters, and names a pick for each kind of collector.</p>
   </div>
 </section>
 <div class="wrap">
@@ -478,7 +507,7 @@ export function guidesHub(guides) {
 
   return layout({
     title: 'Trading Card Supply Buying Guides — All Guides | Full Art Hunter',
-    description: 'All Full Art Hunter buying guides: best card sleeves, binders, top loaders, magnetic holders, storage boxes, deck boxes, playmats, display frames and PSA grading supplies.',
+    description: 'All Full Art Hunter buying guides for every kind of trading card: best card sleeves, binders, top loaders, magnetic holders, storage boxes, deck boxes, playmats, display frames, PSA and SGC grading supplies, and sports card supplies for Topps Chrome, Bowman and Panini Prizm.',
     canonicalPath: '/guides/',
     active: 'guides',
     body,
@@ -531,7 +560,7 @@ export function articlePage(g, all) {
     <dl class="pick-specs">
       ${(p.specs || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
     </dl>
-    ${buyRow(p, g._cfg)}
+    ${buyRow(p, g._cfg, g)}
   </section>`).join('');
 
   const compareTable = g.comparison ? `
@@ -554,9 +583,15 @@ export function articlePage(g, all) {
     <table class="tbl">
       <thead><tr><th scope="col">Option</th><th scope="col">Why it's worth a look</th><th scope="col">Price</th><th scope="col">Where</th></tr></thead>
       <tbody>
-        ${g.others.map((o) => `<tr><td class="name">${esc(o.name)}</td><td>${esc(o.why)}</td><td class="num">${esc(o.price)}</td><td><a class="btn-link" href="${esc(partnerUrl(g._cfg, o.partner || 'amazon', o.query || o.name))}" ${AFF}>${esc(o.partner === 'ebay' ? 'eBay' : o.partner === 'tcgplayer' ? 'TCGplayer' : 'Amazon')}</a></td></tr>`).join('')}
+        ${g.others.map((o) => `<tr><td class="name">${esc(o.name)}</td><td>${esc(o.why)}</td><td class="num">${esc(o.price)}</td><td><a class="btn-link" href="${esc(partnerUrl(g._cfg, o.partner || 'amazon', o.query || o.name))}" ${AFF}>${esc(o.partner === 'ebay' ? 'eBay' : o.partner === 'tcgplayer' ? 'TCGplayer' : o.partner === 'topps' ? 'Topps' : 'Amazon')}</a></td></tr>`).join('')}
       </tbody>
     </table>
+  </div>` : '';
+
+  const toppsBlock = g.toppsQuery ? `
+  <div class="callout">
+    <h4>Shop the cards at Topps</h4>
+    <p>These supplies are sized for standard 2½ × 3½ in cards such as Topps Chrome and Bowman. Restocking the cards themselves? <a href="${esc(partnerUrl(g._cfg, 'topps', g.toppsQuery))}" ${AFF}>Browse ${esc(g.toppsQuery)} at Topps.com</a>.</p>
   </div>` : '';
 
   const faqHtml = `
@@ -665,6 +700,7 @@ export function articlePage(g, all) {
     <h2 id="what-to-look-for">What to look for</h2>
     ${g.whatToLookFor}
 
+    ${toppsBlock}
     ${faqHtml}
     ${othersTable}
 

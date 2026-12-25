@@ -134,11 +134,12 @@ for (const p of allPaths) {
     check(`article JSON-LD Article ${p}`, info.jsonLd.some((j) => j['@graph']?.some((x) => x['@type'] === 'Article')));
     check(`FAQPage JSON-LD ${p}`, info.jsonLd.some((j) => j['@graph']?.some((x) => x['@type'] === 'FAQPage')));
     check(`Breadcrumb JSON-LD ${p}`, info.jsonLd.some((j) => j['@graph']?.some((x) => x['@type'] === 'BreadcrumbList')));
-    const aff = info.links.filter((l) => !l.inSources && /amazon\.com|ebay\.com|tcgplayer\.com/.test(l.href));
+    const aff = info.links.filter((l) => !l.inSources && /amazon\.com|ebay\.com|tcgplayer\.com|topps\.com/.test(l.href));
     check(`affiliate links present ${p}`, aff.length >= 8, `${aff.length} links`);
     check(`affiliate links rel=sponsored ... ${p}`, aff.length > 0 && aff.every((l) => /sponsored/.test(l.rel) && /nofollow/.test(l.rel) && /noopener/.test(l.rel) && l.target === '_blank'), aff.slice(0, 2).map((l) => l.rel).join('; '));
     check(`affiliate disclosure text ${p}`, info.text.includes('We earn a commission if you buy through links on this page, at no extra cost to you.'));
     check(`no tag on amazon links until configured ${p}`, aff.filter((l) => /amazon\.com/.test(l.href)).every((l) => !/[?&]tag=/.test(l.href)));
+    check(`no topps tracking until configured ${p}`, aff.filter((l) => /topps\.com/.test(l.href)).every((l) => !/irclickid|sjv\.io|impact-ids|aff_id/i.test(l.href)));
     for (const k of ['Our picks at a glance', 'How we picked', 'What to look for', 'Frequently asked questions', 'Other good options', 'Sources', 'Why you can trust us', 'Specs compared']) {
       check(`section "${k}" ${p}`, info.text.includes(k));
     }
@@ -162,7 +163,7 @@ const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, d
 const mp = await mctx.newPage();
 const mErrors = [];
 mp.on('console', (m) => { if (m.type() === 'error') mErrors.push(`${mp.url()} :: ${m.text()}`); });
-for (const p of ['/', '/guides/', ...guidePaths.slice(0, 3), '/how-we-research/']) {
+for (const p of ['/', '/guides/', ...guidePaths, '/how-we-research/']) {
   mErrors.length = 0;
   await mp.goto(BASE + p, { waitUntil: 'load' });
   const m = await mp.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, wide: [...document.querySelectorAll('body *')].filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && getComputedStyle(el).position !== 'fixed').slice(0, 5).map((el) => el.tagName + '.' + el.className) }));
@@ -196,6 +197,7 @@ async function shot(name, urlPath, opts = {}) {
 }
 const shotTargets = shotList ? shotList.split(',') : ['home-desktop', 'home-mobile', 'hub-desktop', 'article-desktop', 'article-mobile'];
 const firstGuide = guidePaths[0];
+const sportsGuide = guidePaths.find((p) => p.includes('best-toploaders-for-sports-cards')) || guidePaths[guidePaths.length - 1];
 for (const t of shotTargets) {
   if (t === 'home-desktop') await shot('home-desktop.png', '/', {});
   if (t === 'home-mobile') await shot('home-mobile.png', '/', { mobile: true });
@@ -205,6 +207,9 @@ for (const t of shotTargets) {
   if (t === 'research-desktop') await shot('research-desktop.png', '/how-we-research/', {});
   if (t === 'about-desktop') await shot('about-desktop.png', '/about/', {});
   if (t === 'hub-mobile') await shot('hub-mobile.png', '/guides/', { mobile: true });
+  if (t === 'sports-hub-desktop') await shot('sports-hub-desktop.png', '/guides/#sports', {});
+  if (t === 'sports-article-desktop') await shot('sports-article-desktop.png', sportsGuide, {});
+  if (t === 'sports-article-mobile') await shot('sports-article-mobile.png', sportsGuide, { mobile: true });
 }
 
 await browser.close();

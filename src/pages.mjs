@@ -25,7 +25,7 @@ export const pages = [
 
 <h2>What we do</h2>
 <ol>
-  <li><strong>Define the job.</strong> Each guide starts with a specific use — a 60-card Pokémon deck, a PSA submission, a master set in a zip binder — so a product wins for a reason, not in the abstract.</li>
+  <li><strong>Define the job.</strong> Each guide starts with a specific use — a 60-card Pokémon deck, a 700-card Topps set, a PSA or SGC submission, a master set in a zip binder — so a product wins for a reason, not in the abstract.</li>
   <li><strong>Read the manufacturer page first.</strong> Dimensions, thickness in microns or points, capacity, material, closure. If the maker does not publish a number, our table says <em>"not published"</em> rather than borrowing a figure from a shop listing. Where we do quote a retailer's number, we name it as a retailer listing.</li>
   <li><strong>Read the community.</strong> We read reviews on retailer listings, collector forums and specialist fit-check sites to learn what breaks and what annoys owners. That context shapes <em>Worth knowing</em> notes and the FAQ.</li>
   <li><strong>Check prices on one date.</strong> Prices come from the maker's store or major US retail listings on the date shown. We round and mark estimates with "≈". Prices change; the checked date tells you how fresh the number is.</li>
@@ -57,7 +57,7 @@ export const pages = [
 <p>A guide marked <strong>Updated Dec 25, 2026</strong> has prices checked on that date. "≈" marks a price that is an approximate retail range rather than one store's listed price. "MSRP" means the manufacturer's suggested retail price. Retail prices, stock and pack sizes can change after the checked date, and platforms like Amazon and eBay show many sellers at different prices — the number in our tables is context, not a quote.</p>
 
 <h2>Affiliate links</h2>
-<p>Some links on this site go to Amazon, eBay or TCGplayer with an affiliate identifier. If you buy through them, we may earn a commission at no extra cost to you. That money pays for the site. Affiliate status has no effect on which products are picked or how they are described. Our <a href="/affiliate-disclosure/">affiliate disclosure</a> explains the details.</p>
+<p>Some links on this site go to Amazon, eBay, TCGplayer or Topps with an affiliate identifier. If you buy through them, we may earn a commission at no extra cost to you. That money pays for the site. Affiliate status has no effect on which products are picked or how they are described. Our <a href="/affiliate-disclosure/">affiliate disclosure</a> explains the details.</p>
 
 <h2>Corrections</h2>
 <p>Found a spec we got wrong, or a price that has clearly moved since the checked date? Tell us in a comment on our <a href="${YT}" rel="noopener" target="_blank">YouTube channel</a> and we will look at the source again. When we correct a guide we update the date on the page.</p>
@@ -68,8 +68,8 @@ export const pages = [
     title: 'About Full Art Hunter | Full Art Hunter',
     kicker: 'About',
     h1: 'About <em>Full Art Hunter</em>',
-    dek: 'Full Art Hunter is an independent trading-card content brand: daily card videos, free TCG tools, and now Reviews & Guides — a research-first buying-guide site for the supplies around the hobby.',
-    description: 'Full Art Hunter is an independent trading card content brand behind @Fullarthunter, the Full Art Hunter app and free TCG tools. Reviews & Guides is its editorial site for trading card supplies.',
+    dek: 'Full Art Hunter is an independent trading-card content brand: daily card videos, free card tools, and now Reviews & Guides — a research-first buying-guide site for the supplies around the hobby, from Pokémon and One Piece to Topps Chrome, Bowman and Panini Prizm.',
+    description: 'Full Art Hunter is an independent trading card content brand behind @Fullarthunter, the Full Art Hunter app and free card tools. Reviews & Guides is its editorial site for trading card supplies, covering TCG and sports cards.',
     active: 'about',
     updated: SITE.updated,
     bodyHtml: `
@@ -81,7 +81,7 @@ export const pages = [
   <li><strong>The Full Art Hunter app</strong> — a collector's companion web app with set tracking and a Pokédex-style binder.</li>
   <li><strong>Free TCG tools</strong> — TCG Set ROI Ranking and a PSA 10 profit calculator, both free and in your browser.</li>
   <li><strong>Digital templates on Gumroad</strong> — checklists, trackers and guides for collectors and sellers.</li>
-  <li><strong>Full Art Hunter Reviews &amp; Guides</strong> — this site: buying guides for sleeves, binders, holders, storage, deck boxes and grading supplies.</li>
+  <li><strong>Full Art Hunter Reviews &amp; Guides</strong> — this site: buying guides for sleeves, binders, holders, storage, deck boxes and grading supplies, for every kind of trading card — TCG and sports cards.</li>
 </ul>
 
 <div class="link-list">
@@ -93,7 +93,7 @@ export const pages = [
 </div>
 
 <h2>Why a supply review site?</h2>
-<p>After enough packs, the next question is always the same: <em>how do I keep this card safe?</em> A full-art hit needs a sleeve, then a holder, a binder or a graded slab. The supply market is crowded, the labels are confusing (Japanese size vs standard size, points vs microns, Card Saver vs top loader) and a lot of advice online is really just an affiliate link with a paragraph attached.</p>
+<p>After enough packs, the next question is always the same: <em>how do I keep this card safe?</em> A full-art hit or a rookie card needs a sleeve, then a holder, a binder or a graded slab. The supply market is crowded, the labels are confusing (Japanese size vs standard size, points vs microns, Card Saver vs top loader) and a lot of advice online is really just an affiliate link with a paragraph attached.</p>
 <p>We thought a collector could do better: a clear guide for each type of supply, built from what the manufacturers actually publish, with dated prices and a plain statement of what matters. That is this site.</p>
 
 <h2>Editorial independence</h2>
@@ -104,7 +104,7 @@ export const pages = [
 
 <div class="callout">
   <h4>Trademarks</h4>
-  <p>Pokémon, One Piece, Magic: The Gathering and other game names are trademarks of their respective owners. Product names such as Dragon Shield, Ultra PRO, Ultimate Guard, Gamegenic, Vault X, BCW, Cardboard Gold, SLABBED and Dragon Shield are the property of their manufacturers. Full Art Hunter is not affiliated with, endorsed by or sponsored by any of them.</p>
+  <p>Pokémon, One Piece, Magic: The Gathering and other game names are trademarks of their respective owners. Topps, Bowman, Panini, Prizm, PSA, SGC, Beckett and eBay are trademarks of their respective owners, and their logos and card images are not used on this site. Product names such as Dragon Shield, Ultra PRO, Ultimate Guard, Gamegenic, Vault X, BCW, Cardboard Gold, Pro-Mold, SLABBED and Dragon Shield are the property of their manufacturers. Full Art Hunter is not affiliated with, endorsed by or sponsored by any of them.</p>
 </div>
 `,
   },
@@ -122,8 +122,8 @@ export const pages = [
 </div>
 
 <h2>How the links work</h2>
-<p>Full Art Hunter Reviews is reader-supported. Some outbound links on this site — for example "Check price on Amazon", "eBay listings" and "TCGplayer" — go to a retailer or marketplace and include an affiliate identifier. If you click one of those links and then make a purchase, the retailer may pay us a commission. The price you pay is the same as it would be without our link.</p>
-<p>Affiliate links always open in a new tab and are marked with <code>rel="sponsored nofollow noopener"</code> in the page source. Today, "Check price on Amazon" links are plain Amazon search links with no tracking tag; when a partner program approves our site, the same links will carry that program's identifier and may earn a commission.</p>
+<p>Full Art Hunter Reviews is reader-supported. Some outbound links on this site — for example "Check price on Amazon", "eBay listings", "TCGplayer" and "Topps.com" — go to a retailer or marketplace and include an affiliate identifier. If you click one of those links and then make a purchase, the retailer may pay us a commission. The price you pay is the same as it would be without our link.</p>
+<p>Affiliate links always open in a new tab and are marked with <code>rel="sponsored nofollow noopener"</code> in the page source. Today, "Check price on Amazon" links are plain Amazon search links with no tracking tag, and Topps links are plain Topps.com search links; when a partner program approves our site, the same links will carry that program's identifier and may earn a commission.</p>
 
 <h2>Programs</h2>
 <p>We have applied (or intend to apply) to the following partner programs for approval of this site. Acceptance is not guaranteed and we will update this page when status changes:</p>
@@ -131,6 +131,7 @@ export const pages = [
   <li><strong>Amazon Associates</strong> — Amazon.com. As an Amazon Associate, Full Art Hunter earns from qualifying purchases once accepted into the program.</li>
   <li><strong>eBay Partner Network</strong> — eBay.com.</li>
   <li><strong>TCGplayer Affiliate Program</strong> — TCGplayer.com.</li>
+  <li><strong>Topps affiliate program (Impact)</strong> — Topps.com, via the Impact affiliate network. We intend to apply; Topps links stay plain, untagged search links until then.</li>
 </ul>
 
 <h2>What commissions do not change</h2>
@@ -180,7 +181,7 @@ export const pages = [
 </ul>
 
 <h2>Affiliate and outbound links</h2>
-<p>Links to retailers (Amazon, eBay, TCGplayer) and to our other tools (YouTube, the Full Art Hunter app, Gumroad) take you to other websites. Those sites have their own privacy policies and may set cookies once you arrive. We do not control them. When you click an affiliate link, the destination retailer may record that the visit came from this site; our <a href="/affiliate-disclosure/">affiliate disclosure</a> explains how those links work.</p>
+<p>Links to retailers (Amazon, eBay, TCGplayer, Topps) and to our other tools (YouTube, the Full Art Hunter app, Gumroad) take you to other websites. Those sites have their own privacy policies and may set cookies once you arrive. We do not control them. When you click an affiliate link, the destination retailer may record that the visit came from this site; our <a href="/affiliate-disclosure/">affiliate disclosure</a> explains how those links work.</p>
 
 <h2>Your choices</h2>
 <ul>

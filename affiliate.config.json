@@ -1,7 +1,9 @@
 {
-  "$comment": "Fill a value and rebuild (node build.mjs) to turn that retailer's links into affiliate links site-wide. Leave empty to ship plain, untagged search links. Never invent an ID.",
+  "$comment": "Fill a value and rebuild (node build.mjs) to turn that retailer's links into affiliate links site-wide. Leave empty to ship plain, untagged search links. Never invent an ID. Topps (Impact): Topps links stay plain topps.com search URLs until BOTH topps_impact_id and topps_url_template are set; the template can use {id}, {url} (the encoded plain search URL) and {query}.",
   "amazon_tag": "",
   "ebay_campid": "",
   "tcgplayer_pid": "",
-  "tcgplayer_link_template": ""
+  "tcgplayer_link_template": "",
+  "topps_impact_id": "",
+  "topps_url_template": ""
 }

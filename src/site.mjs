@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Full Art Hunter',
   legal: 'Full Art Hunter',
-  tagline: 'Trading card supply reviews & buying guides',
+  tagline: 'Trading card supply reviews & buying guides for TCG and sports cards',
   url: 'https://fullarthunter-reviews.vercel.app',
   updated: '2026-12-25',
   updatedLabel: 'Dec 25, 2026',
@@ -25,4 +25,5 @@ export const CATEGORIES = [
   { key: 'grading', label: 'Grading & shipping', blurb: 'Supplies for PSA submissions and for mailing sold cards safely.' },
   { key: 'play', label: 'Deck boxes & play', blurb: 'Deck boxes, playmats and table gear for tournament and casual play.' },
   { key: 'display', label: 'Display', blurb: 'Frames and stands that show off your best pulls at home.' },
+  { key: 'sports', label: 'Sports cards', blurb: 'Top loaders, penny sleeves, magnetic holders, binder storage, grading supplies and eBay shipping gear sized for Topps Chrome, Bowman, Panini Prizm and other sports cards.' },
 ];
