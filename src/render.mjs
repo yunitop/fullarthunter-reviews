@@ -226,8 +226,8 @@ export function layout(opts) {
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${robots}">
 <link rel="canonical" href="${esc(canonical)}">
-<meta name="theme-color" content="#0D0A1A">
-<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#FAFAF8">
+<meta name="color-scheme" content="light dark">
 <meta property="og:site_name" content="${esc(SITE.name)}">
 <meta property="og:type" content="${esc(ogType)}">
 <meta property="og:title" content="${esc(title)}">
@@ -245,7 +245,7 @@ export function layout(opts) {
 <link rel="apple-touch-icon" href="/assets/img/fa-symbol.png">
 <link rel="alternate" type="application/rss+xml" title="Full Art Hunter Reviews" href="${SITE.url}/feed.xml">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>try{if(localStorage.getItem('fah-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<script>try{if(localStorage.getItem('fah-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 ${jsonLd.length ? ld(graph) : ''}
 </head>
 <body>

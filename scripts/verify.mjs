@@ -213,14 +213,16 @@ for (const p of ['/', '/guides/', '/news/', ...guidePaths, ...newsPaths, '/how-w
   const m = await mp.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, wide: [...document.querySelectorAll('body *')].filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && getComputedStyle(el).position !== 'fixed').slice(0, 5).map((el) => el.tagName + '.' + el.className) }));
   check(`mobile no h-overflow ${p}`, m.sw <= m.cw + 1, `${m.sw} > ${m.cw} :: ${JSON.stringify(m.wide)}`);
   check(`mobile console errors 0 ${p}`, mErrors.length === 0, mErrors.join(' | '));
-  // tap target / theme toggle works
+  // tap target / theme toggle works (light is the default; dark is opt-in)
   if (p === '/') {
+    const defaultLight = await mp.evaluate(() => document.documentElement.dataset.theme !== 'dark');
+    check('mobile default theme is light', defaultLight);
     await mp.click('#themeToggle');
-    const light = await mp.evaluate(() => document.documentElement.dataset.theme === 'light');
-    check('mobile theme toggle switches to light', light);
+    const dark = await mp.evaluate(() => document.documentElement.dataset.theme === 'dark');
+    check('mobile theme toggle switches to dark', dark);
     await mp.click('#themeToggle');
-    const dark = await mp.evaluate(() => document.documentElement.dataset.theme !== 'light');
-    check('mobile theme toggle switches back to dark', dark);
+    const light = await mp.evaluate(() => document.documentElement.dataset.theme !== 'dark');
+    check('mobile theme toggle switches back to light', light);
     const menuVisible = await mp.evaluate(() => getComputedStyle(document.querySelector('.nav-mobile')).display !== 'none');
     check('mobile menu control visible', menuVisible);
   }
