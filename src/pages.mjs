@@ -41,7 +41,7 @@ export const pages = [
   <li><strong>No paid placements or sponsored picks.</strong> A brand cannot pay to be in a guide, to move up a list, or to change a verdict. No one sees a pick before publication.</li>
   <li><strong>No invented ratings.</strong> We do not run star scores or numerical ratings that would suggest measurements we didn't take.</li>
   <li><strong>No made-up specs.</strong> If we can't source a number, it isn't in the table.</li>
-  <li><strong>No third-party trackers.</strong> The site loads no analytics or advertising scripts. Fonts are self-hosted.</li>
+  <li><strong>No third-party trackers.</strong> The site loads no advertising pixels or third-party analytics. Visit counts come from Vercel Web Analytics, served from this site's own domain and without cookies. Fonts are self-hosted.</li>
 </ul>
 
 <h2>What our labels mean</h2>
@@ -143,7 +143,7 @@ export const pages = [
 </ul>
 
 <h2>Cookies and your privacy</h2>
-<p>This site sets no tracking cookies and loads no advertising or analytics scripts. When you click through to a retailer, that retailer may set its own cookies to attribute the sale; those are governed by the retailer's privacy policy, not ours. Our <a href="/privacy/">privacy policy</a> explains what little data this site touches.</p>
+<p>This site sets no tracking cookies and loads no advertising or third-party analytics scripts. It counts visits with Vercel Web Analytics on its own domain, without cookies and without storing personal information. When you click through to a retailer, that retailer may set its own cookies to attribute the sale; those are governed by the retailer's privacy policy, not ours. Our <a href="/privacy/">privacy policy</a> explains what little data this site touches.</p>
 
 <h2>Sponsored content</h2>
 <p>We do not currently publish sponsored content. If that ever changes, the sponsored article will be labelled clearly at the top and will not be counted as an editorial pick.</p>
@@ -157,8 +157,8 @@ export const pages = [
     title: 'Privacy Policy | Full Art Hunter',
     kicker: 'Policy',
     h1: 'Privacy <em>policy</em>',
-    dek: 'The short version: this site has no accounts, no comments, no analytics and no third-party trackers. Here is what is and is not collected.',
-    description: 'Full Art Hunter Reviews privacy policy: no accounts, no analytics, no third-party trackers. Self-hosted fonts, a local theme setting, and standard server logs from the host.',
+    dek: 'The short version: this site has no accounts, no comments, no advertising and no third-party trackers. It counts visits with cookieless, first-party Vercel Web Analytics. Here is what is and is not collected.',
+    description: 'Full Art Hunter Reviews privacy policy: no accounts, no comments, no advertising, no third-party trackers. Cookieless Vercel Web Analytics, self-hosted fonts, a local theme setting, and standard server logs from the host.',
     updated: SITE.updated,
     bodyHtml: `
 <p><strong>Effective date:</strong> December 25, 2026</p>
@@ -170,13 +170,14 @@ export const pages = [
 <ul>
   <li>No user accounts, sign-ups or newsletters.</li>
   <li>No comments or contact forms on the site.</li>
-  <li>No analytics, advertising pixels or social-media tracking scripts.</li>
-  <li>No third-party embeds; fonts and styles are served from this site itself.</li>
+  <li>No advertising pixels, social-media tracking scripts or third-party analytics.</li>
+  <li>No third-party embeds; fonts, styles and the visit-counting script are served from this site itself.</li>
 </ul>
 
 <h2>What the site does handle</h2>
 <ul>
   <li><strong>Theme preference.</strong> If you toggle between dark and light mode, your choice is stored in your own browser's <code>localStorage</code> (key <code>fah-theme</code>). It never leaves your device and is not visible to us.</li>
+  <li><strong>Aggregate visit counts.</strong> The site uses Vercel Web Analytics to count page views and tell us which pages are read and where visitors arrive from. It works without cookies, does not fingerprint browsers, does not track you across other sites, and does not store personal information. Vercel records the page path, the referring site, the country, the device type and the browser as aggregate counts. See <a href="https://vercel.com/docs/analytics/privacy-policy" rel="noopener nofollow" target="_blank">Vercel Web Analytics and privacy</a>.</li>
   <li><strong>Server logs.</strong> The site is hosted on Vercel. Like any web host, Vercel processes standard request data — such as IP address, browser user agent, requested path and timestamp — to deliver pages, keep the service secure and prevent abuse. We do not use these logs to identify individual visitors, and we do not combine them with other data. See <a href="https://vercel.com/legal/privacy-policy" rel="noopener nofollow" target="_blank">Vercel's privacy policy</a>.</li>
 </ul>
 
@@ -193,7 +194,7 @@ export const pages = [
 <p>The site is general-audience editorial content about trading card supplies. It is not directed to children under 13, and we do not knowingly collect personal information from anyone.</p>
 
 <h2>Changes</h2>
-<p>If the site starts using analytics, ads or any other data collection, this policy will be updated before that change goes live, with a new effective date. The current version is dated December 25, 2026.</p>
+<p>If the site adds ads, accounts, custom event tracking or any other data collection, this policy will be updated before that change goes live, with a new effective date. The current version is dated December 25, 2026.</p>
 
 <h2>Questions</h2>
 <p>Privacy questions can go through our <a href="${YT}" rel="noopener" target="_blank">YouTube channel</a>.</p>

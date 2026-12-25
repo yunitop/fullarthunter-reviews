@@ -1,9 +1,19 @@
 # Full Art Hunter — Reviews & Guides
 
-Independent English-language buying guides for trading card supplies (sleeves, binders, top loaders, storage, deck boxes, playmats, display, PSA grading and shipping supplies). Static site, USD pricing, no cookies, no analytics, no third-party scripts.
+Independent English-language buying guides for trading card supplies (sleeves, binders, top loaders, storage, deck boxes, playmats, display, PSA grading and shipping supplies). Static site, USD pricing, no cookies, no third-party scripts; visit counts use first-party Vercel Web Analytics.
 
 - **Live:** https://fullarthunter-reviews.vercel.app
 - **Brand:** Full Art Hunter — [YouTube @Fullarthunter](https://www.youtube.com/@Fullarthunter) · [Full Art Hunter app](https://full-art-hunter.vercel.app/) · [TCG Set ROI](https://tcg-set-roi.vercel.app/) · [PSA profit calculator](https://tcg-profit-calc.vercel.app/)
+
+## Analytics
+
+Visit counts use **Vercel Web Analytics** — first-party (served from `/_vercel/insights/script.js` on this domain), cookieless, no personal data and no cross-site tracking.
+
+- Enabled in the Vercel project (`fullarthunter-reviews` → Analytics → Enable; Hobby plan: 50,000 events/month, 30-day history, no custom events).
+- The HTML snippet lives in `layout()` in `src/render.mjs`: the `window.va` queue plus `<script defer src="/_vercel/insights/script.js">`. Every page goes through `layout()`, so every page is counted.
+- No CSP change is needed: the script and its `/_vercel/insights/view` beacon are same-origin (`script-src 'self'`, `connect-src 'self'`).
+- Read the numbers in the Vercel dashboard: Project → Analytics (Visitors, Page Views, top Pages, Referrers, Countries, Devices, OS). Vercel serves the `/_vercel/insights/*` routes after the next deployment once enabled.
+- Vercel Web Analytics allows no custom events on Hobby. For search-query data (what people typed in Google) and deeper funnel reporting, connect Google Search Console / GA4 separately.
 
 ## Stack
 

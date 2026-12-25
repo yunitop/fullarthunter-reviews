@@ -252,6 +252,9 @@ ${body}
 </main>
 ${footer()}
 <script src="/assets/js/site.js" defer></script>
+<!-- Vercel Web Analytics: first-party, cookieless page-view counts (no cookies, no cross-site tracking). -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js" data-sdkn="@vercel/analytics" data-sdkv="html"></script>
 </body>
 </html>`;
 }

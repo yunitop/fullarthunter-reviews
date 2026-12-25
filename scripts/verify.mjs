@@ -27,6 +27,12 @@ function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       let p = decodeURIComponent(req.url.split('?')[0]);
+      // Vercel Web Analytics script is served by the Vercel edge in production; stub it locally so the page loads cleanly.
+      if (p === '/_vercel/insights/script.js') {
+        res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8' });
+        res.end('/* local stub: Vercel Web Analytics script (served by Vercel in production) */\n');
+        return;
+      }
       let file = path.join(DIST, p);
       if (p.endsWith('/')) file = path.join(file, 'index.html');
       if (!fs.existsSync(file) && fs.existsSync(file + '/index.html')) file = path.join(file, 'index.html');
@@ -148,6 +154,29 @@ for (const p of allPaths) {
     if (l.href.startsWith(BASE)) { const u = new URL(l.href); internalLinks.add(u.pathname); }
   }
   results.pages.push({ path: p, title: info.title, words: info.text.split(/\s+/).length });
+}
+
+// ---------- analytics (Vercel Web Analytics) checks ----------
+if (LIVE) {
+  try {
+    const r = await fetch(BASE + '/_vercel/insights/script.js', { redirect: 'follow' });
+    const body = await r.text();
+    check('live analytics script 200', r.status === 200 && /javascript/.test(r.headers.get('content-type') || ''), `status ${r.status} type ${r.headers.get('content-type')}`);
+    check('live analytics script is real (not our stub)', !body.includes('local stub') && body.length > 100, `${body.length} chars`);
+  } catch (e) { check('live analytics script', false, e.message); }
+}
+{
+  const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  check('analytics snippet in layout', html.includes('/_vercel/insights/script.js') && html.includes('window.vaq'));
+  const thirdParty = /google-analytics\.com|googletagmanager\.com|plausible\.io|umami\.is|matomo|clarity\.ms|hotjar\.com|facebook\.net\/tr|doubleclick\.net|segment\.(io|com)/i;
+  const pagesWith = allPaths.filter((p) => !p.endsWith('.html') && !p.endsWith('/') ? false : !fs.readFileSync(path.join(DIST, p === '/' ? 'index.html' : p.endsWith('/') ? p + 'index.html' : p), 'utf8').includes('/_vercel/insights/script.js'));
+  check('analytics on every page', pagesWith.length === 0, pagesWith.join(', '));
+  const trackerHits = allPaths.filter((p) => thirdParty.test(fs.readFileSync(path.join(DIST, p === '/' ? 'index.html' : p.endsWith('/') ? p + 'index.html' : p), 'utf8')));
+  check('no third-party tracker scripts', trackerHits.length === 0, trackerHits.join(', '));
+  // policy text stays in sync with what the site loads
+  const privacy = fs.readFileSync(path.join(DIST, 'privacy/index.html'), 'utf8');
+  check('privacy mentions Vercel Web Analytics', /Vercel Web Analytics/.test(privacy));
+  check('privacy does not claim "no analytics"', !/no analytics/i.test(privacy), 'stale "no analytics" claim');
 }
 
 // ---------- crawl internal links ----------
