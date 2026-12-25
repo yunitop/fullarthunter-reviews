@@ -1,0 +1,11 @@
+{
+  "name": "fullarthunter-reviews",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full Art Hunter Reviews & Guides — static buying-guide site for trading card supplies (English, USD).",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "og": "node build.mjs"
+  }
+}

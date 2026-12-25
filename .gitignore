@@ -1,0 +1,7 @@
+node_modules/
+.vercel/
+.shots/
+.og-manifest.json
+dist/
+*.log
+.DS_Store
